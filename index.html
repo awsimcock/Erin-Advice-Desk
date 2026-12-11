@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Very Serious Advice Desk</title>
+<meta name="claude:search" content="A joke advice app: type any personal or existential problem and get a prescription that starts out sounding like thoughtful, sensible counsel and always ends with the same conclusion, just get stoned. Styled as a retro doctor's prescription pad on a deep leaf-green background, with sample problems to tap; the prescription pops up and must be closed before asking again. A birthday gag gift, like a magic 8-ball or fortune machine with one answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#1d5a38,#0f2a1b);--bg2:light-dark(#174a2e,#0b2014);--ink:#fdf8ea;--pad:light-dark(#fffdf4,#f3eedc);--padink:#1c2a22;--line:#c9dcef;--sun:#ffd23f;--pink:#ff7aa2;--muted:#5c6b62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font:400 clamp(34px,6vw,54px)/1.05 Shrikhand,Georgia,serif;margin:0;color:var(--sun)}
+.sub{margin:10px 0 0;font-size:17px;max-width:60ch;opacity:.92}
+main .wrap{max-width:720px;margin:0}
+#modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:16px;background:rgba(8,24,14,.72);overflow-y:auto}
+#modal.open{display:grid}
+#modal section{width:min(100%,620px);margin:auto}
+body.lock{overflow:hidden}
+#close{background:var(--sun);color:#1c2a22}
+form label{display:block;font-weight:700;font-size:18px;margin-bottom:8px}
+textarea{width:100%;min-height:120px;font:16px/1.5 inherit;font-family:inherit;padding:14px;border-radius:14px;border:2px solid transparent;background:var(--pad);color:var(--padink);resize:vertical}
+textarea:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font:700 16px/1 "DM Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer}
+#go{background:var(--sun);color:#1c2a22;font-size:17px;padding:0 24px}
+.chips-h{margin:26px 0 8px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg2);color:var(--ink);border:1.5px solid rgba(253,248,234,.28);font-weight:600;font-size:15px;min-height:44px;line-height:1.2;padding:8px 14px;text-align:left}
+.chips button:hover{border-color:var(--sun)}
+/* the prescription pad */
+.pad{position:relative;background:var(--pad);color:var(--padink);border-radius:6px 6px 14px 14px;box-shadow:0 2px 0 #d9d2b8,0 4px 0 #ebe5cf,0 6px 0 #d9d2b8,0 24px 40px rgba(0,0,0,.35);padding:0 0 22px;overflow:hidden;transform:rotate(-.6deg)}
+.pad::before{content:"";display:block;height:18px;background:var(--pink)}
+.padhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;padding:16px clamp(16px,3vw,28px) 12px;border-bottom:2px solid var(--padink)}
+.doc{font:400 22px/1.1 Shrikhand,Georgia,serif;color:#1d5a38}
+.cred{font-size:13px;color:var(--muted);margin-top:4px}
+.date{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.body{padding:16px clamp(16px,3vw,28px) 0;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 14px}
+.re{font-size:15px;color:var(--muted);margin:0 0 6px;line-height:32px}
+.re b{color:var(--padink)}
+.rx{font:400 48px/1 Shrikhand,Georgia,serif;color:var(--pink);float:left;margin:2px 12px 0 0}
+#advice{font-size:17px;line-height:32px;margin:0}
+#advice .punch{display:block;margin-top:14px;font:600 clamp(34px,5vw,46px)/1.05 Caveat,cursive;color:#1d5a38}
+.sig{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px clamp(16px,3vw,28px) 0;flex-wrap:wrap}
+.sig .s{font:600 28px/1 Caveat,cursive;border-bottom:1.5px solid var(--padink);padding:0 30px 4px 4px;color:#2c3b8a}
+.refill{font-size:13px;color:var(--muted)}
+.stamp{position:absolute;right:16px;top:86px;font:700 13px/1.1 "DM Sans",sans-serif;color:var(--pink);border:2.5px solid var(--pink);border-radius:8px;padding:6px 8px;transform:rotate(9deg);opacity:.85;text-align:center}
+.cta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+#copy{background:var(--bg2);color:var(--ink)}
+#copied{align-self:center;font-size:15px;opacity:0;transition:opacity .2s}
+#copied.on{opacity:1}
+.pad.fresh{animation:drop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{transform:translateY(-14px) rotate(-2deg);opacity:.2}to{transform:rotate(-.6deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.pad.fresh{animation:none}#copied{transition:none}}
+footer.band{padding-top:8px;font-size:14px;opacity:.85}
+footer .wrap{border-top:1px solid rgba(253,248,234,.25);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>The Very Serious Advice Desk</h1>
+<p class="sub">Tell us what’s weighing on you, big or small, practical or cosmic. A trained professional will write you a thoughtful prescription.</p>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section>
+<form id="f">
+<label for="q">What’s the problem, Erin?</label>
+<textarea id="q" placeholder="e.g. I don’t know what I’m doing with my life"></textarea>
+<div class="row">
+<button id="go" type="submit">Get my prescription</button>
+</div>
+</form>
+<p class="chips-h">Or pick a classic</p>
+<div class="chips" id="chips"></div>
+</section>
+
+</div></main>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="re">
+<section>
+<div class="pad" id="pad">
+<div class="padhead">
+<div><div class="doc">Dr. Mellow, Ph.D.</div><div class="cred">Board certified in Life, Generally</div></div>
+<div class="date" id="date"></div>
+</div>
+<div class="stamp">Clinically<br>tested*</div>
+<div class="body">
+<p class="re">Patient concern: <b id="re">Another year older</b></p>
+<span class="rx">Rx</span>
+<p id="advice"></p>
+</div>
+<div class="sig"><span class="s">Dr. Mellow</span><span class="refill">Refills: unlimited</span></div>
+</div>
+<div class="cta"><button id="close" type="button">Close</button><button id="copy" type="button">Copy prescription</button><span id="copied">Copied</span></div>
+</section>
+</div>
+
+<footer class="band"><div class="wrap">
+<span>Made for Erin’s birthday. Happy birthday, Erin.</span>
+<span>*Not tested. Not medical advice. Adults only, where legal.</span>
+</div></footer>
+
+<script>
+{
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const T={
+grease:{k:/\b(grease|danny zuko|sandy|travolta|olivia newton|pink ladies|t-?birds|rydell|summer nights|greased lightnin)/i,
+ o:["First of all, Grease is a story about identity, peer pressure and the masks we wear to belong, which is about as deep as cinema gets.","Serious film scholars have long noted that Grease uses a cheerful surface to explore class, conformity and the fear of growing up.","Liking a musical is not a sign of a shallow mind. If anything, it shows you’re secure enough to enjoy things without needing them to be difficult.","Your friend may be projecting. People who mock joy often have a complicated relationship with their own.","Remember that Sandy changes everything about herself for a boy, and Danny does too. That’s a nuanced take on compromise in love, if you squint.","Intellectual depth isn’t measured by how obscure your favorite film is. It’s measured by what you notice in it, and you’ve clearly noticed a lot."],
+ m:["You could calmly invite your friend to rewatch it with you and point out the themes as they come up.","Maybe write a short, sincere defense of the film and read it aloud at your next dinner together.","You might simply decide that their opinion of your taste doesn’t define your inner life, and hum Hopelessly Devoted to You at them until they leave."]},
+work:{k:/\b(job|work|boss|career|cowork|office|fired|quit|promotion|meeting|deadline|email|manager|salary|interview|burn ?out|burnt)\w*/i,
+ o:["Work stress is real, and the first step is separating what you can control from what you can’t.","A lot of career unhappiness comes from a mismatch between your values and how you spend your days.","It may help to write down the three parts of the job that drain you most, and the one part that still energizes you.","Before making any big move, consider an honest conversation with your manager about workload and boundaries.","Research suggests that meaningful work depends less on the title than on autonomy, mastery and a sense of purpose."],
+ m:["Update the résumé, sure. Set a boundary or two. Maybe look into that course you keep bookmarking.","You could map out a six-month plan with clear milestones and a fallback option.","Talk to a mentor, take your lunch break outside, and stop answering email after 7pm."]},
+love:{k:/\b(love|partner|boyfriend|girlfriend|husband|wife|dating|date|crush|breakup|broke up|my ex|relationship|marri|divorce|single|tinder|hinge|fight)\w*/i,
+ o:["Relationships thrive on communication, but communication only works when both people feel safe enough to be honest.","It’s worth asking whether this is a conflict about the actual issue or about feeling unheard.","Attachment research shows that most of us repeat patterns we learned early, which is useful to notice without judging.","Healthy love asks two questions: do I feel respected, and do I like who I am around this person?"],
+ m:["Try using “I feel” statements, schedule a proper talk without phones, and listen more than you rebut.","You could journal about what you actually want, then say it out loud to them, kindly and clearly.","Give it some space, get perspective from a friend you trust, and don’t text after midnight."]},
+money:{k:/\b(money|broke|debt|rent|bill|budget|sav(e|ing)|loan|credit|bank|afford|pay|mortgage|tax|invest|crypto|stock)\w*/i,
+ o:["Money anxiety usually shrinks once you actually look at the numbers, scary as that first look is.","A simple budget that tracks needs, wants and savings tends to beat any complicated system you won’t stick with.","Start by listing every debt with its interest rate. Clarity is the antidote to dread.","Financial stress often isn’t about the amount, it’s about the feeling of not being in control."],
+ m:["Build a small emergency fund, automate your savings, and cancel the four subscriptions you forgot about.","You could try the avalanche method on high-interest debt and set one specific, boring, achievable goal.","Cook at home this week, sell the thing in your closet, and ask about a payment plan."]},
+family:{k:/\b(mom|mum|dad|mother|father|parent|family|sister|brother|sibling|kid|child|son|daughter|in-?law|grandm|grandp|aunt|uncle|cousin|holiday|thanksgiving|christmas)\w*/i,
+ o:["Family is complicated because the people who know us longest also know exactly which buttons to press.","You can love your family and still need boundaries with them. Both things are true at once.","Often the conflict is an old role you’re still being cast in, long after you’ve outgrown it.","It helps to decide in advance which topics are open for discussion and which ones you’ll calmly decline."],
+ m:["Have an exit plan for gatherings, pick your battles, and remember you only control your half of the conversation.","Write the letter you’ll never send, then have the shorter, kinder conversation in person.","Call them on your terms, keep it brief, and give yourself credit for showing up at all."]},
+friends:{k:/\b(friend|lonely|alone|isolat|social|party|group chat|ghost|left out|nobody)\w*/i,
+ o:["Loneliness is incredibly common, and it says nothing about your worth, only about your circumstances.","Adult friendships take roughly fifty hours of shared time to form. It’s a slow process for everyone.","Sometimes a friendship fades not because of conflict but because life simply moved you in different directions.","Reaching out first feels vulnerable, but most people are quietly hoping someone else will do it."],
+ m:["Send the text, join the club, say yes to the next invite even if you’re tired.","Try a weekly standing plan with one friend, so connection doesn’t depend on motivation.","Volunteer, take a class, and talk to the person at the dog park."]},
+health:{k:/\b(sleep|tired|insomnia|stress|anxi|worr|sad|depress|overwhelm|exhaust|gym|diet|weight|fit|body|panic|calm|relax|headache)\w*/i,
+ o:["Your nervous system can’t tell the difference between a deadline and a tiger, so it treats both like emergencies.","Sleep, movement and daylight are dull answers, but they’re dull because they reliably work.","Stress is often a signal that you’ve been running on reserves for too long without refilling them.","It helps to notice where you feel tension in your body and simply breathe into it for a minute."],
+ m:["Put the phone in another room at night, get outside before 10am, and drink an actual glass of water.","Try box breathing, a short walk, and saying no to one thing this week.","Keep a worry journal, cut caffeine after noon, and stretch like someone who means it."]},
+age:{k:/\b(old|older|age|aging|ageing|birthday|turning|years?|30|40|50|60|grey|gray|wrinkle|midlife)\w*/i,
+ o:["Every birthday is proof that you’ve survived every single one of your worst days so far.","Most people report being happier in later decades, once they stop trying to impress everyone.","Getting older is mostly the slow process of caring less what strangers think, which is a gift.","Age is a strange number. Inside, most people feel about twenty-six and slightly confused."],
+ m:["Wear sunscreen, call an old friend, and make a list of the things you’re proud of from this past year.","Try something new this year, keep the people who make you laugh close, and moisturize.","Celebrate properly, eat the good cake, and forgive yourself for whatever you didn’t get done."]},
+home:{k:/\b(move|moving|house|home|apartment|flat|roommate|landlord|city|relocat|neighbo|clean|mess|clutter)\w*/i,
+ o:["Your environment shapes your mood more than most people realize, so it makes sense this feels big.","A move is one of life’s top stressors, right up there with job changes and loss.","Clutter tends to be postponed decisions. Every object is a small question you haven’t answered.","Home should feel like a place that restores you, not another list of chores."],
+ m:["Make a pros and cons list, visit at different times of day, and picture an ordinary Tuesday there.","Do one drawer, not the whole room. Open a window. Buy one plant.","Talk to the roommate directly, set a cleaning schedule, and lower your expectations by about thirty percent."]},
+decide:{k:/\b(decid|decision|choose|choice|should i|whether|options?|can'?t pick|torn|dilemma|regret)\w*/i,
+ o:["Most decisions feel bigger than they are, and most of them can be undone more easily than we fear.","One trick: flip a coin, and notice which outcome you secretly hope for while it’s in the air.","Ask yourself which choice your eighty-year-old self would be prouder of.","Indecision is often the fear of losing the path you didn’t take, not doubt about the one you prefer."],
+ m:["Set a deadline for deciding, gather one more piece of information, then commit.","Write both options down, sleep on it, and see which one you still want in the morning.","Talk it through out loud with someone who has no stake in the outcome."]},
+meaning:{k:/\b(meaning|purpose|point|life|exist|universe|god|death|die|dying|mortal|soul|real|why|matter|nothing|void|consciousness|simulation|lost|empty|what am i)\w*/i,
+ o:["The question of meaning is one of the oldest there is, and feeling it means you’re paying attention.","Camus argued that life’s absurdity isn’t a reason for despair but an invitation to live fully anyway.","The Stoics suggested focusing on what is within your control and letting the cosmos handle the rest.","Many philosophers conclude that meaning isn’t found, it’s made, through people, curiosity and small acts of care.","Viktor Frankl believed we can always choose our attitude, even when we can’t choose our circumstances.","The universe is about 13.8 billion years old, and you are the part of it that’s currently wondering about it."],
+ m:["Spend time with people you love, make something with your hands, and look at the stars occasionally.","Read a little philosophy, go for a long walk without headphones, and let the big questions stay open.","Try writing down what you’d want said about you at ninety, then do one small thing toward it this week."]},
+any:{k:null,
+ o:["That sounds genuinely hard, and it makes sense that it’s been on your mind.","The first thing to know is that you’re not the only person who has struggled with this.","Problems like this tend to feel enormous at night and more manageable by morning.","It helps to break the problem into what you know, what you don’t, and what you can do today.","Psychologists often recommend naming the feeling first, because a named feeling loses some of its grip."],
+ m:["Take a breath, make a short list, and do the smallest next step.","Talk it over with someone you trust, get some fresh air, and give yourself a little grace.","Make a plan, then make a backup plan, then drink some water."]}
+};
+const pivots=["But honestly, after a lot of careful thought,","Then again, having reviewed the literature,","That said, in my professional opinion,","Of course, if none of that works, and statistically it won’t,","Or, and hear me out,","But if we’re being completely honest with each other,","Then again, the latest peer-reviewed research is clear:","All of that is valid. However,","You could do all that. Or, alternatively,","I’ve been doing this for many years, and in the end,"];
+const ends=["just get stoned.","just get stoned.","just get stoned.","just get stoned."];
+const chips=["My friend thinks the movie Grease indicates a lack of intellectual depth on my part","My job is draining me","What is the meaning of life?","I’m turning another year older","I can’t sleep","Are we living in a simulation?"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let last="";
+function cat(q){for(const n in T){if(T[n].k&&T[n].k.test(q))return T[n]}return T.any}
+function write(q){
+ if($("modal").classList.contains("open"))return;
+ const t=cat(q),gen=T.any;
+ let o1=pick(t.o),o2=pick(t.o.length>1?t.o.filter(x=>x!==o1):gen.o);
+ if(t===gen)o2=pick(gen.o.filter(x=>x!==o1));
+ const txt=`${o1} ${o2} ${pick(t.m)}`;
+ const p=pick(pivots);
+ const out=`${txt} ${p}`;
+ if(out===last){last="";return write(q)}
+ last=out;
+ $("re").textContent=q.trim()?q.trim().slice(0,120):"Unspecified, but heavy";
+ $("advice").innerHTML=esc(out)+`<span class="punch">${esc(pick(ends).replace(/^j/,"J"))}</span>`;
+ $("modal").classList.add("open");document.body.classList.add("lock");
+ const pad=$("pad");pad.classList.remove("fresh");void pad.offsetWidth;pad.classList.add("fresh");
+ $("close").focus();
+}
+$("chips").innerHTML=chips.map(c=>`<button type="button">${esc(c)}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("q").value=b.textContent;write(b.textContent)});
+$("f").addEventListener("submit",e=>{e.preventDefault();write($("q").value)});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();write($("q").value)}});
+$("copy").addEventListener("click",async()=>{
+ const t=`Rx for "${$("re").textContent}": ${$("advice").textContent.replace(/\s*Just get stoned\./," Just get stoned.")}`;
+ try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied"}catch(err){$("copied").textContent="Copy blocked here"}
+ $("copied").classList.add("on");setTimeout(()=>$("copied").classList.remove("on"),1600);
+});
+$("date").textContent=new Date().toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+function shut(){$("modal").classList.remove("open");document.body.classList.remove("lock");$("q").value="";$("q").focus()}
+$("close").addEventListener("click",shut);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("open"))shut()});
+}
+</script>
+</body>
+</html>
